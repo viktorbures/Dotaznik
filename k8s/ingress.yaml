@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: viktorbures
+  annotations:
+    kubernetes.io/tls-acme: "true"
+    acme.cert-manager.io/http01-edit-in-place: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - viktorbures.kube.sspu-opava.cz
+      secretName: viktorbures.kube.sspu-opava.cz-tls
+  rules:
+    - host: viktorbures.kube.sspu-opava.cz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dotaznik
+                port:
+                  number: 80

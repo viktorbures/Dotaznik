@@ -9,3 +9,4 @@ backend/app/frontend/
 
 # Local secrets (copy .env.example to .env)
 /.env
+k8s/secret.env
